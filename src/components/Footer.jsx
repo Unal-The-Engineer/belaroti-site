@@ -1,5 +1,3 @@
-import logo from '../assets/logo.png'
-
 const links = [
   { label: 'Hakkımızda', href: '#hakkimizda' },
   { label: 'Hizmetler',  href: '#hizmetler' },
@@ -14,8 +12,11 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-10 mb-12">
           {/* Brand */}
-          <div className="flex flex-col items-center md:items-start gap-4">
-            <img src={logo} alt="BELORATI" className="h-14 w-auto brightness-[100] invert" />
+          <div className="flex flex-col items-center md:items-start gap-3">
+            <a href="#hero" className="flex items-center gap-2">
+              <span className="text-2xl font-extrabold tracking-widest text-white">BELO</span>
+              <span className="text-2xl font-extrabold tracking-widest text-gold-400">RATI</span>
+            </a>
             <p className="text-navy-300 text-sm max-w-xs text-center md:text-left leading-relaxed">
               Danışmanlık • Teknoloji • Performans
             </p>

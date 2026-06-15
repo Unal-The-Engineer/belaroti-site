@@ -29,11 +29,10 @@ export default function Hero() {
         </span>
 
         {/* Main heading */}
-        <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold leading-tight mb-6">
-          <span className="gradient-text">Operasyonel</span>{' '}
-          <span className="text-navy-800">Mükemmelliği</span>
+        <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold leading-tight mb-6 text-navy-800">
+          Operasyonel Mükemmelliği
           <br />
-          <span className="text-navy-800">Birlikte İnşa Edelim</span>
+          <span className="gradient-text">Birlikte İnşa Edelim</span>
         </h1>
 
         {/* Sub-tagline */}
