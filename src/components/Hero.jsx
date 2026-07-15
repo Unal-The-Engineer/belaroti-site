@@ -32,7 +32,7 @@ export default function Hero() {
 
         {/* Hero logo */}
         <div className="flex justify-center mb-8">
-          <img src={logo} alt="BELORATI" className="h-24 w-auto drop-shadow-sm" />
+          <img src={logo} alt="BELORATI" className="h-36 w-auto drop-shadow-sm" />
         </div>
 
         {/* Editorial tagline line */}
