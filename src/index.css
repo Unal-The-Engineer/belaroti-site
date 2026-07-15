@@ -14,7 +14,7 @@
 
 @layer utilities {
   .gradient-text {
-    @apply bg-gradient-to-r from-navy-800 via-navy-700 to-gold-500;
+    @apply bg-gradient-to-r from-navy-800 via-navy-600 to-gold-500;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -30,4 +30,28 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  .hero-dot-grid {
+    background-image: radial-gradient(circle, #1b2b5e0a 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
 }
+
+@keyframes floatA {
+  0%,  100% { transform: translate(0px,   0px)  scale(1);    }
+  33%        { transform: translate(-50px, 40px) scale(1.06); }
+  66%        { transform: translate(30px, -30px) scale(0.95); }
+}
+@keyframes floatB {
+  0%,  100% { transform: translate(0px,   0px)   scale(1);    }
+  33%        { transform: translate(40px, -50px)  scale(0.96); }
+  66%        { transform: translate(-25px, 35px)  scale(1.04); }
+}
+@keyframes floatC {
+  0%,  100% { transform: translate(0px,   0px)  scale(1);    }
+  50%        { transform: translate(-30px, -40px) scale(1.03); }
+}
+
+.animate-floatA { animation: floatA 16s ease-in-out infinite; }
+.animate-floatB { animation: floatB 20s ease-in-out infinite; }
+.animate-floatC { animation: floatC 13s ease-in-out infinite; }
