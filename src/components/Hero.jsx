@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import logo from '../assets/logo.png'
 
 export default function Hero() {
   const ref = useRef(null)
@@ -28,6 +29,11 @@ export default function Hero() {
       </div>
 
       <div ref={ref} className="fade-up relative z-10 text-center max-w-4xl mx-auto">
+
+        {/* Hero logo */}
+        <div className="flex justify-center mb-8">
+          <img src={logo} alt="BELORATI" className="h-24 w-auto drop-shadow-sm" />
+        </div>
 
         {/* Editorial tagline line */}
         <div className="flex items-center justify-center gap-5 mb-10">
