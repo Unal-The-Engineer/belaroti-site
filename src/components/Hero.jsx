@@ -15,7 +15,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-white hero-dot-grid px-6 pt-28 pb-20"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-white hero-dot-grid px-5 sm:px-6 pt-28 pb-20"
     >
       {/* Animated background orbs */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -35,23 +35,23 @@ export default function Hero() {
         </div>
 
         {/* Editorial tagline */}
-        <div className="flex items-center justify-center gap-5 mb-10">
-          <div className="h-px w-10 bg-gold-500/50" />
-          <div className="flex items-center gap-3.5">
+        <div className="flex items-center justify-center gap-3 sm:gap-5 mb-10">
+          <div className="h-px w-6 sm:w-10 bg-gold-500/50 shrink-0" />
+          <div className="flex items-center gap-2 sm:gap-3.5 flex-wrap justify-center">
             {t.hero.words.map((word, i) => (
-              <span key={word} className="flex items-center gap-3.5">
-                <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.28em] text-navy-400 uppercase">
+              <span key={word} className="flex items-center gap-2 sm:gap-3.5">
+                <span className="text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.28em] text-navy-400 uppercase whitespace-nowrap">
                   {word}
                 </span>
                 {i < 2 && <span className="w-0.5 h-3 bg-gold-400/60 rounded-full" />}
               </span>
             ))}
           </div>
-          <div className="h-px w-10 bg-gold-500/50" />
+          <div className="h-px w-6 sm:w-10 bg-gold-500/50 shrink-0" />
         </div>
 
         {/* Main heading */}
-        <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold leading-[1.08] mb-8 text-navy-800">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] mb-8 text-navy-800">
           {t.hero.h1a}
           <br />
           <span className="gradient-text">{t.hero.h1b}</span>
