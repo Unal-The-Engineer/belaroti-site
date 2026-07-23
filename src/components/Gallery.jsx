@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useLang } from '../LanguageContext'
 
 import fab1 from '../assets/fab1.png'
 import fab2 from '../assets/fab2.png'
@@ -8,17 +9,10 @@ import fab5 from '../assets/fab5.png'
 import ofis1 from '../assets/ofis1.png'
 import ofis2 from '../assets/ofis2.png'
 
-const photos = [
-  { src: fab1, alt: 'Üretim hattı izleme sistemi' },
-  { src: fab2, alt: 'Elektrik panosu çalışması' },
-  { src: ofis1, alt: 'Ofis ortamı' },
-  { src: fab3, alt: 'Fabrika sahası' },
-  { src: fab4, alt: 'Üretim ekipmanları' },
-  { src: ofis2, alt: 'Proje toplantısı' },
-  { src: fab5, alt: 'Operasyonel analiz' },
-]
+const photos = [fab1, fab2, ofis1, fab3, fab4, ofis2, fab5]
 
 export default function Gallery() {
+  const { t } = useLang()
   const ref = useRef(null)
 
   useEffect(() => {
@@ -33,27 +27,23 @@ export default function Gallery() {
   return (
     <section id="galeri" className="bg-white py-24 px-6" ref={ref}>
       <div className="max-w-7xl mx-auto">
-        <p className="fade-up text-xs font-semibold tracking-widest uppercase text-gold-500 mb-3 text-center">
-          Galeri
-        </p>
-        <h2 className="fade-up text-4xl md:text-5xl font-bold text-navy-800 text-center mb-4">
-          Sahadan Kareler
-        </h2>
-        <p className="fade-up text-navy-400 text-center max-w-xl mx-auto mb-16 text-lg">
-          Gerçek projelerde, gerçek ortamlarda çalışıyoruz.
-        </p>
+        <div className="fade-up flex items-center gap-4 mb-4">
+          <div className="h-px w-8 bg-gold-500" />
+          <p className="text-xs font-semibold tracking-widest uppercase text-gold-500">{t.gallery.label}</p>
+        </div>
+        <h2 className="fade-up text-4xl md:text-5xl font-bold text-navy-800 mb-4">{t.gallery.h2}</h2>
+        <p className="fade-up text-navy-400 max-w-xl mb-16 text-lg">{t.gallery.sub}</p>
 
-        {/* Masonry-like grid */}
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
-          {photos.map((photo, i) => (
+          {photos.map((src, i) => (
             <div
               key={i}
               className="fade-up break-inside-avoid rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300"
               style={{ transitionDelay: `${i * 60}ms` }}
             >
               <img
-                src={photo.src}
-                alt={photo.alt}
+                src={src}
+                alt={t.gallery.alts[i]}
                 className="w-full h-auto object-cover"
                 loading="lazy"
               />

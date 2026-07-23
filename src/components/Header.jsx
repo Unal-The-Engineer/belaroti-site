@@ -1,17 +1,11 @@
 import { useEffect, useState } from 'react'
 import logo from '../assets/logo.png'
-
-const links = [
-  { label: 'Hakkımızda', href: '#hakkimizda' },
-  { label: 'Hizmetler',  href: '#hizmetler' },
-  { label: 'Ekip',       href: '#ekip' },
-  { label: 'Galeri',     href: '#galeri' },
-  { label: 'İletişim',   href: '#iletisim' },
-]
+import { useLang } from '../LanguageContext'
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const { lang, toggle, t } = useLang()
+  const [scrolled, setScrolled]   = useState(false)
+  const [menuOpen, setMenuOpen]   = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -19,19 +13,44 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const links = [
+    { label: t.nav.about,    href: '#hakkimizda' },
+    { label: t.nav.services, href: '#hizmetler'  },
+    { label: t.nav.team,     href: '#ekip'        },
+    { label: t.nav.gallery,  href: '#galeri'      },
+    { label: t.nav.contact,  href: '#iletisim'    },
+  ]
+
+  const LangToggle = () => (
+    <div className="flex items-center rounded-full border border-navy-200 overflow-hidden text-xs font-bold">
+      <button
+        onClick={() => lang !== 'en' && toggle()}
+        className={`px-3 py-1.5 transition-all ${lang === 'en' ? 'bg-navy-800 text-white' : 'text-navy-400 hover:text-navy-700'}`}
+      >
+        EN
+      </button>
+      <button
+        onClick={() => lang !== 'tr' && toggle()}
+        className={`px-3 py-1.5 transition-all ${lang === 'tr' ? 'bg-navy-800 text-white' : 'text-navy-400 hover:text-navy-700'}`}
+      >
+        TR
+      </button>
+    </div>
+  )
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled ? 'bg-white/95 backdrop-blur shadow-sm' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
         <a href="#hero" className="flex items-center gap-3">
           <img src={logo} alt="BELORATI logo" className="h-16 w-auto" />
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-7">
           {links.map((l) => (
             <a
               key={l.href}
@@ -41,24 +60,28 @@ export default function Header() {
               {l.label}
             </a>
           ))}
+          <LangToggle />
           <a
             href="#iletisim"
-            className="ml-2 px-5 py-2 rounded-full bg-navy-800 text-white text-sm font-semibold hover:bg-navy-700 transition-colors shadow-sm"
+            className="px-5 py-2 rounded-full bg-navy-800 text-white text-sm font-semibold hover:bg-navy-700 transition-colors shadow-sm"
           >
-            İletişime Geç
+            {t.nav.cta}
           </a>
         </nav>
 
         {/* Mobile hamburger */}
-        <button
-          className="md:hidden p-2 rounded-lg text-navy-800"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Menü"
-        >
-          <span className={`block w-6 h-0.5 bg-current mb-1.5 transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-          <span className={`block w-6 h-0.5 bg-current mb-1.5 transition-all ${menuOpen ? 'opacity-0' : ''}`} />
-          <span className={`block w-6 h-0.5 bg-current transition-all ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-        </button>
+        <div className="md:hidden flex items-center gap-3">
+          <LangToggle />
+          <button
+            className="p-2 rounded-lg text-navy-800"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Menü"
+          >
+            <span className={`block w-6 h-0.5 bg-current mb-1.5 transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`block w-6 h-0.5 bg-current mb-1.5 transition-all ${menuOpen ? 'opacity-0' : ''}`} />
+            <span className={`block w-6 h-0.5 bg-current transition-all ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -79,7 +102,7 @@ export default function Header() {
             onClick={() => setMenuOpen(false)}
             className="mt-2 px-5 py-2.5 rounded-full bg-navy-800 text-white text-sm font-semibold text-center"
           >
-            İletişime Geç
+            {t.nav.cta}
           </a>
         </div>
       )}
